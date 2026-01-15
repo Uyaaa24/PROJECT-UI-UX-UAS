@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUN4NF - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors:{ primary:'#002d2d', secondary:'#004444', inputBg:'#003a3a', btnRegis:'#008080' },
+          fontFamily:{ inter:['Inter','sans-serif'] }
+        }
+      }
+    }
+    </script>
+    <style>
+        .modal-active { display: flex !important; animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .login-box { border: 2px solid #008080; border-radius: 15px; }
+    </style>
+</head>
+<body class="bg-primary text-white font-inter scroll-smooth">
+
+<nav class="fixed top-0 w-full bg-primary z-50 border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+    <h1 class="font-bold tracking-widest text-xl">RUN4NF</h1>
+    <div class="hidden md:flex gap-6 items-center text-xs uppercase font-medium">
+      <a href="index.html" class="hover:text-[#0c6e6e]">Home</a>
+      <a href="tentang.html" class="hover:text-[#0c6e6e]">Tentang</a>
+      <a href="kategori.html" class="hover:text-[#0c6e6e]">Kategori</a>
+      <a href="galeri.html" class="hover:text-[#0c6e6e] text-[#0c6e6e]">Galeri</a>
+      <button id="btnLoginNav" onclick="openLogin()" class="hover:text-[#0c6e6e]">Login</button>
+      <div id="userSection" class="hidden flex items-center gap-4">
+          <span id="displayUser" class="text-[#0c6e6e] font-bold lowercase"></span>
+          <button onclick="handleLogout()" class="bg-red-600 px-4 py-1 rounded hover:bg-red-700 transition">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="py-24">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <h2 class="text-[#ffffff] text-4xl font-extrabold mb-10">Galeri Event RUN4NF</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <img src="img/galeri kiri 1.jpg" class="rounded-xl aspect-square object-cover hover:scale-105 transition">
+      <img src="img/galeri tengah 1.jpg" class="rounded-xl aspect-square object-cover hover:scale-105 transition">
+      <img src="img/galeri kanan 1.jpg" class="rounded-xl aspect-square object-cover hover:scale-105 transition">
+      <img src="img/galeri tengah 2.jpg" class="rounded-xl aspect-square object-cover hover:scale-105 transition">
+      <img src="img/home 2 kiri.jpg" class="rounded-xl aspect-square object-cover hover:scale-105 transition">
+      <img src="img/home 2 kanan.jpg" class="rounded-xl aspect-square object-cover hover:scale-105 transition">
+      <img src="img/home 3.jpg" class="rounded-xl aspect-square object-cover hover:scale-105 transition">
+      <img src="img/galeri tengah 3.jpg" class="rounded-xl aspect-square object-cover hover:scale-105 transition">
+    </div>
+  </div>
+</section>
+
+<div id="loginModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-[200] p-4">
+    <div class="bg-primary p-8 md:p-12 login-box w-full max-w-lg relative shadow-2xl text-center border-teal-500">
+        <button onclick="closeLogin()" class="absolute top-4 right-6 text-xl opacity-50 hover:opacity-100">&times;</button>
+        <h2 class="text-2xl font-bold tracking-widest mb-1">RUN4NF</h2>
+        <p class="text-xs uppercase tracking-widest opacity-80 mb-8">Masukkan email anda</p>
+        <form id="formLogin" class="space-y-5 text-left max-w-sm mx-auto">
+            <div>
+                <label class="block text-sm font-semibold mb-2">Email</label>
+                <input type="email" id="loginEmail" required placeholder="Masukan Email anda" class="w-full bg-inputBg border border-white/10 rounded px-4 py-3 text-sm focus:outline-none focus:border-teal-500">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-2">Password</label>
+                <input type="password" id="loginPass" required placeholder="Masukan Password anda" class="w-full bg-inputBg border border-white/10 rounded px-4 py-3 text-sm focus:outline-none focus:border-teal-500">
+            </div>
+            <div class="text-center pt-4">
+                <button type="submit" class="bg-btnRegis hover:bg-teal-600 transition px-12 py-2 rounded text-[10px] font-bold uppercase tracking-widest">Login</button>
+            </div>
+            <p class="text-[10px] text-center opacity-60 mt-4">
+                Belum punya akun? <button type="button" onclick="openRegisterAkun()" class="text-teal-400 font-bold hover:underline">Daftar</button>
+            </p>
+            <p class="text-[10px] text-center opacity-40 mt-2">Khusus petugas? <button type="button" onclick="loginAsAdmin()" class="hover:text-white underline">Login Admin</button></p>
+        </form>
+    </div>
+</div>
+
+<div id="registerAkunModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-[210] p-4">
+    <div class="bg-primary p-8 md:p-12 login-box w-full max-w-lg relative shadow-2xl text-center border-teal-500">
+        <button onclick="closeRegisterAkun()" class="absolute top-4 right-6 text-xl opacity-50 hover:opacity-100">&times;</button>
+        <h2 class="text-2xl font-bold tracking-widest mb-1">RUN4NF</h2>
+        <p class="text-xs uppercase tracking-widest opacity-80 mb-8">Daftar Akun Baru</p>
+        <form id="formRegisterAkun" class="space-y-4 text-left max-w-sm mx-auto">
+            <div>
+                <label class="block text-sm font-semibold mb-1">Nama</label>
+                <input type="text" id="regNama" required placeholder="Masukkan nama anda" class="w-full bg-inputBg border border-white/10 rounded px-4 py-2 text-sm focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1">Email</label>
+                <input type="email" id="regEmail" required placeholder="Masukkan email anda" class="w-full bg-inputBg border border-white/10 rounded px-4 py-2 text-sm focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1">Password</label>
+                <input type="password" id="regPass" required placeholder="Masukkan password anda" class="w-full bg-inputBg border border-white/10 rounded px-4 py-2 text-sm focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1">Konfirmasi Password</label>
+                <input type="password" required placeholder="Konfirmasi password anda" class="w-full bg-inputBg border border-white/10 rounded px-4 py-2 text-sm focus:outline-none">
+            </div>
+            <div class="text-center pt-4">
+                <button type="submit" class="bg-btnRegis hover:bg-teal-600 transition px-12 py-2 rounded text-[10px] font-bold uppercase tracking-widest">Daftar</button>
+            </div>
+            <p class="text-[10px] text-center opacity-60 mt-4">Sudah punya akun? <button type="button" onclick="openLogin()" class="text-teal-400 font-bold hover:underline">Login</button></p>
+        </form>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<footer class="bg-primary py-10 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="text-white-400 font-bold mb-2">RUN4NF</h3>
+      <p class="opacity-60 text-white">Bergabunglah dalam perayaan kesehatan dan sportivitas terbesar di kampus tahun ini.</p>
+      
+     <div class="mt-4 flex flex-row items-center gap-4">
+  <a href="https://wa.me/62831744872508" target="_blank" class="text-white hover:text-gray-300 transition-all">
+    <i class="fab fa-whatsapp text-2xl"></i>
+  </a>
+
+  <a href="https://www.instagram.com/run4nf?igsh=NHdsNmI1ZGM4cm50" target="_blank" class="text-white hover:text-gray-300 transition-all">
+    <i class="fab fa-instagram text-2xl"></i>
+  </a>
+</div>
+    </div>
+  <div class="flex gap-16 text-white md:ml-auto">
+      <div>
+        <h4 class="font-bold mb-4">Link Cepat</h4>
+        <ul class="space-y-2 opacity-40">
+          <li><a href="#event" class="hover:text-white transition-colors">Event</a></li>
+          <li><a href="#about" class="hover:text-white transition-colors">Tentang Kami</a></li>
+          <li><a href="#gallery" class="hover:text-white transition-colors">Galeri</a></li>
+          <li><a href="#category" class="hover:text-white transition-colors">Kategori</a></li>
+        </ul>
+      </div>
+      <div class="text-white md:text-right">
+      <h4 class="font-bold mb-2">Kontak Kami</h4>
+      <p class="opacity-60"> @run4nf</p>
+      <p class="opacity-60">+62 831 7448 7250</p>
+    </div>
+  </div>
+
+  <p class="text-center mt-6 text-sm opacity-40">© 2025 Event Run</p>
+</footer>
+
+<script>
+    // Copy seluruh Script yang sudah diperbaiki di sini
+    // (Gunakan script terakhir yang saya berikan untuk memperbaiki login)
+    const loginModal = document.getElementById('loginModal');
+    const registerAkunModal = document.getElementById('registerAkunModal');
+    const formRegAkun = document.getElementById('formRegisterAkun');
+    const formLogin = document.getElementById('formLogin');
+
+    formRegAkun.onsubmit = (e) => {
+        e.preventDefault();
+        const nama = document.getElementById('regNama').value;
+        const email = document.getElementById('regEmail').value;
+        const pass = document.getElementById('regPass').value;
+        let users = JSON.parse(localStorage.getItem('run4nf_users')) || [];
+        if (users.find(u => u.email === email)) { alert("Email sudah terdaftar!"); return; }
+        users.push({ nama, email, pass });
+        localStorage.setItem('run4nf_users', JSON.stringify(users));
+        alert("Akun berhasil didaftarkan! Silakan login.");
+        openLogin();
+    };
+
+    formLogin.onsubmit = (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const pass = document.getElementById('loginPass').value;
+        if (email === "admin@gmail.com" && pass === "12345") { window.location.href = "admin.html"; return; }
+        let users = JSON.parse(localStorage.getItem('run4nf_users')) || [];
+        const userMatch = users.find(u => u.email === email && u.pass === pass);
+        if (userMatch) {
+            alert("Login Berhasil!");
+            localStorage.setItem('currentUser', JSON.stringify(userMatch));
+            location.reload();
+        } else { alert("Email atau Password salah!"); }
+    };
+
+    window.onload = () => {
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if(user) {
+            document.getElementById('userSection').classList.remove('hidden');
+            document.getElementById('displayUser').innerText = user.nama;
+            document.getElementById('btnLoginNav').classList.add('hidden');
+        }
+    };
+
+    function handleLogout() { localStorage.removeItem('currentUser'); location.reload(); }
+    function openLogin() { closeRegisterAkun(); loginModal.classList.remove('hidden'); loginModal.classList.add('flex'); }
+    function closeLogin() { loginModal.classList.add('hidden'); loginModal.classList.remove('flex'); }
+    function openRegisterAkun() { closeLogin(); registerAkunModal.classList.remove('hidden'); registerAkunModal.classList.add('flex'); }
+    function closeRegisterAkun() { registerAkunModal.classList.add('hidden'); registerAkunModal.classList.remove('flex'); }
+    function loginAsAdmin() { document.getElementById('loginEmail').value = "admin@gmail.com"; document.getElementById('loginPass').value = "12345"; formLogin.requestSubmit(); }
+</script>
+</body>
+</html>

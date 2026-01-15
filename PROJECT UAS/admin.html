@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Admin Dashboard | RUN4NF</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <style>
+    /* Mengatur font dasar menjadi Inter */
+    body {
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    body.login-page {
+      background-color: #032d2d; 
+      color: white;
+    }
+
+    #loginArea {
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .custom-login-card {
+      background: #004445; 
+      border: 2px solid #008080;
+      border-radius: 15px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* Judul Utama: Inter Bold */
+    .brand-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 3rem;
+      font-weight: 700; /* Bold */
+      margin-bottom: 5px;
+      letter-spacing: -1px; /* Ciri khas Inter bold */
+    }
+
+    .login-box-msg {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      opacity: 0.8;
+      margin-bottom: 30px;
+    }
+
+    /* Label & Button: Inter Bold */
+    .form-group label, .btn-login {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700; /* Bold */
+    }
+
+    .form-group label {
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .custom-input {
+      background: #002b2b !important;
+      border: 2px solid #008080 !important;
+      color: white !important;
+      height: 50px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .custom-input::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+
+    .btn-login {
+      background-color: #008080;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover {
+      background-color: #00a0a0;
+      transform: translateY(-2px);
+    }
+
+    #mainContent { display: none; }
+  </style>
+</head>
+<body class="sidebar-mini hold-transition login-page" id="bodyNode">
+
+<div id="loginArea">
+  <div class="text-center mb-4">
+    <h1 class="brand-title">RUN4NF</h1>
+    <p class="login-box-msg">Masukan password admin</p>
+  </div>
+  
+  <div class="custom-login-card">
+    <div class="form-group">
+      <label for="adminPass">Password</label>
+      <input type="password" id="adminPass" class="form-control custom-input" placeholder="Masukkan password anda" onkeypress="if(event.key === 'Enter') cekLogin()">
+    </div>
+    
+    <button onclick="cekLogin()" class="btn btn-login btn-block">Login</button>
+    
+    <div id="errorMsg" class="text-warning text-center mt-3" style="display:none">
+      <i class="fas fa-exclamation-triangle"></i> Password Salah!
+    </div>
+    
+    <p class="text-center mt-4 mb-0 opacity-60" style="font-family: 'Inter', sans-serif;">
+      Belum punya akun? <span class="text-info" style="cursor: pointer; font-weight: 700;">Daftar</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrapper" id="mainContent">
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav"><li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="index.html"><i class="fas fa-bars"></i></a></li></ul>
+    <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+            <button onclick="logout()" class="btn btn-link text-danger nav-link" style="font-weight: 700;">
+                <i class="fas fa-sign-out-alt"></i> Keluar
+            </button>
+        </li>
+    </ul>
+  </nav>
+
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <div class="sidebar">
+      <h4 class="text-white p-3 text-center font-weight-bold" style="font-family: 'Inter', sans-serif;">ADMIN RUN4NF</h4>
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column">
+          <li class="nav-item"><a href="#" class="nav-link active"><i class="fas fa-users nav-icon"></i><p style="font-weight: 700;">Pendaftar Masuk</p></a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="content-wrapper">
+    <div class="content-header"><div class="container-fluid">
+      <h1 style="font-weight: 700;">Panel Pendaftar Event</h1>
+    </div></div>
+    <div class="content">
+      <div class="container-fluid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title text-dark" style="font-weight: 700;">Data Real-time</h3>
+            <button onclick="hapusSemua()" class="btn btn-danger btn-sm float-right" style="font-weight: 700;">Reset Database</button>
+          </div>
+          <div class="card-body p-0">
+            <table class="table table-striped">
+              <thead>
+                <tr class="text-dark">
+                  <th style="font-weight: 700;">Nama</th>
+                  <th style="font-weight: 700;">Email / WhatsApp</th>
+                  <th style="font-weight: 700;">Kategori</th>
+                  <th style="font-weight: 700;">Status Bayar</th>
+                </tr>
+              </thead>
+              <tbody id="tabelData"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // PASSWORD: 123
+  const PASSWORD_ADMIN = "123"; 
+
+  function cekLogin() {
+    const input = document.getElementById('adminPass').value;
+    const error = document.getElementById('errorMsg');
+    
+    if(input === PASSWORD_ADMIN) {
+      sessionStorage.setItem('isLoggedIn', 'true');
+      showDashboard();
+    } else {
+      error.style.display = 'block';
+    }
+  }
+
+  function showDashboard() {
+    document.getElementById('loginArea').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    document.getElementById('bodyNode').classList.remove('login-page');
+    document.getElementById('bodyNode').style.backgroundColor = "#f4f6f9";
+    renderData();
+  }
+
+  function logout() {
+    sessionStorage.removeItem('isLoggedIn');
+    location.reload();
+  }
+
+function renderData() {
+    const tableBody = document.getElementById('tabelData');
+    const db = JSON.parse(localStorage.getItem('run4nf_db')) || [];
+    
+    if(db.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted p-4">Belum ada peserta.</td></tr>';
+        return;
+    }
+
+    // Mengurutkan dari yang terbaru (reverse)
+    tableBody.innerHTML = [...db].reverse().map(user => `
+      <tr class="text-dark">
+        <td><b style="font-weight: 700;">${user.nama}</b></td>
+        <td>${user.email}<br><small class="text-muted"></small></td>
+        <td><span class="badge badge-info">${user.kategori}</span></td>
+        <td><span class="badge badge-success">Terverifikasi</span></td>
+      </tr>
+    `).join('');
+}
+
+  function hapusSemua() {
+    if(confirm("Apakah Anda yakin ingin menghapus semua data pendaftar?")) {
+      localStorage.removeItem('run4nf_db');
+      renderData();
+    }
+  }
+
+  window.onload = function() {
+    if(sessionStorage.getItem('isLoggedIn') === 'true') {
+      showDashboard();
+    }
+  };
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+</body>
+</html>
